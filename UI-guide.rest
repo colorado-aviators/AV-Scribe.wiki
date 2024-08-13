@@ -51,8 +51,8 @@ One feature of AV Scribe that we're exploring is a color-based alarm that highli
 
 As of v0.6.0, the following inputs will trigger caution coloring:
 
-.. list-table:: Title
-   :widths: 25 25 25
+.. list-table:: Caution coloring
+   :widths: 50 25 25
    :header-rows: 1
 
    * - Element
