@@ -1,26 +1,42 @@
 This page is intended to help explain the UI behavior seen in AV Scribe.
 
+Local caching
+-------------
+
+AV Scribe remembers your answer to the Disclaimer for 30 days and caches a minimal version of itself into your device the very first time you load it. This means that you will never have to worry about flying out of cell service and being unable to reload the web app.
+
+Disabled elements
+-----------------
+
+Some elements share mutually exclusive values. For example, the "Wind direction" element doesn't make much sense if the "Wind condition" is "VARIABLE". You'll find that some inputs therefore become unresponsive based on the values of others. 
+
 "Untouched" colors
 ------------------
 
 Although it's often useful to have default values in place when AV Scribe is loaded, we would not want a scenario in which the user neglects to make an entry because they thought they had already visited a given UI element. For example, if the wind direction starts at 360 and the user never touches the slider, it may appear that the wind is in fact coming from 360. For this reason, you'll notice that text fields and sliders have "muted" coloring in both Dark and Light mode. The first time you interact with them, they will "come alive" indicating user input and will not regress to a muted coloring. 
 
 .. image:: https://github.com/user-attachments/assets/9d0a105e-376e-4abb-9690-65cb0124ff8c
-  :width: 100px
-  :align: center
-  :alt: Alternative text
 
 .. image:: https://github.com/user-attachments/assets/8daa057e-2417-44d6-b9c9-e3dc6a2d8eef
-  :width: 400
-  :alt: Alternative text
 
 .. image:: https://github.com/user-attachments/assets/957d311b-07b1-4957-bf6d-5042089768cf
-  :width: 400
-  :alt: Alternative text
 
 .. image:: https://github.com/user-attachments/assets/ae68fb40-46b8-4cb5-b23b-ec3779fd8dd6
-  :width: 400
-  :alt: Alternative text
+
+Slider ranges
+-------------
+
+There's some custom code in AV Scribe that maps the sliders onto a nonlinear range. For instance, you'll notice that when moving the Altimeter Setting slider towards the middle, the output value changes less quickly than it does when moved at the extremes. Why do we do this? We want to make it **possible** to enter **any** value that falls within the range of Earth's meteorological records. The actual records are hard-coded into AV Scribe (such as the highest ever altimeter setting of 32.01, `recorded in Agata, Russia (Siberia) on December 31, 1968 <https://www.wunderground.com/blog/weatherhistorian/world-and-us-anticyclonic-high-barometric-pressure-records.html>`_). However, the vast majority of the time, users will be entering data within a much more "normal" range. We want **more** of the slider to represent **less** of the possible range.
+
+This is accomplished using a modified tangent function with the following characteristics:
+
+* Translated and scaled along y dimension to convert slider input range to possible data range.
+* Translated along x dimension to optimize for tuning about the most common slider position.
+* Slider range is expected to be from -1 to 1.
+* "gradient" value is used to control the steepness of the slider's compression on each extreme.
+* Gradient MUST be a float value in the unit interval (0 to 1).
+* As gradient approaches 0, weighting function goes linear.
+* As gradient approaches 1, weighting function has very steep compression on each extreme.
 
 "Caution" coloring
 ------------------
@@ -28,16 +44,10 @@ Although it's often useful to have default values in place when AV Scribe is loa
 One feature of AV Scribe that we're exploring is a color-based alarm that highlights possibly hazardous conditions. The coloring ranges continuously from full blue (safe) to full red (potentially hazardous), with a window of tolerance mapped to intermediate hues. 
 
 .. image:: https://github.com/user-attachments/assets/8daa057e-2417-44d6-b9c9-e3dc6a2d8eef
-  :width: 400
-  :alt: Alternative text
 
 .. image:: https://github.com/user-attachments/assets/146da70b-e270-4886-982b-e7900d30b71e
-  :width: 400
-  :alt: Alternative text
 
 .. image:: https://github.com/user-attachments/assets/9f65bb22-a1ea-4dd8-80b2-2a49e9dbeda0
-  :width: 400
-  :alt: Alternative text
 
 As of v0.6.0, the following inputs will trigger caution coloring:
 
