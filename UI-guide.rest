@@ -5,6 +5,11 @@ Local caching
 
 AV Scribe remembers your answer to the Disclaimer for 30 days and caches a minimal version of itself into your device the very first time you load it. This means that you will never have to worry about flying out of cell service and being unable to reload the web app.
 
+Download button
+---------------
+
+Use the "Download Transcript" button to keep your information safe! It'll send a nice concise transcript to your Downloads folder for future reference. AV Scribe makes it obvious when and where each file was captured. This can be particularly freeing if you're used to fumbling through 4 different expired ATIS scribbles on your cross-country flight. 
+
 Disabled elements
 -----------------
 
@@ -28,11 +33,10 @@ Slider ranges
 
 There's some custom code in AV Scribe that maps the sliders onto a nonlinear range. For instance, you'll notice that when moving the Altimeter Setting slider towards the middle, the output value changes less quickly than it does when moved at the extremes. Why do we do this? We want to make it **possible** to enter **any** value that falls within the range of Earth's meteorological records. The actual records are hard-coded into AV Scribe (such as the highest ever altimeter setting of 32.01, `recorded in Agata, Russia (Siberia) on December 31, 1968 <https://www.wunderground.com/blog/weatherhistorian/world-and-us-anticyclonic-high-barometric-pressure-records.html>`_). However, the vast majority of the time, users will be entering data within a much more "normal" range. We want **more** of the slider to represent **less** of the possible range.
 
-This is accomplished using a modified tangent function with the following characteristics:
+This is accomplished under the hood using a modified tangent function with the following characteristics:
 
 * Translated and scaled along y dimension to convert slider input range to possible data range.
 * Translated along x dimension to optimize for tuning about the most common slider position.
-* Slider range is expected to be from -1 to 1.
 * "gradient" value is used to control the steepness of the slider's compression on each extreme.
 * Gradient MUST be a float value in the unit interval (0 to 1).
 * As gradient approaches 0, weighting function goes linear.
