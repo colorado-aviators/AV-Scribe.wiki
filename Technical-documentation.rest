@@ -1,0 +1,34 @@
+Offline datasets
+################
+
+AV Scribe uses offline databases which make the web app somewhat "smarter". The idea is to make various UI components "responsive" to the user's airport code entry. The most obvious example is that the field elevation value may be automatically updated when the user enters an airport code. 
+
+Local caching of offline databases is accomplished via `IndexedDB <https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API>`_. We have made an attempt to reduce the precision of each entry to the level of granularity used in aviation (e.g., tenths of a foot are unnecessary for field elevation). While it is perhaps desirable to maintain a hard copy of these databases to be deployed as part of AV Scribe's internal assets, we're currently pulling these data directly from their sources on the web when the app is first loaded. 
+
+This is an active project within the development of AV Scribe and is expected to experience substantial change as more relevant datasets are identified and incorporated. 
+
+Example use case
+################
+
+Imagine you're flying over KPNA airport in Pinedale, WY, and you have no access to the internet. It's January, and the while the winds are never strong in Pinedale, it can be quite cold. AV Scribe is most helpful to you if it constrains the UI components (e.g., wind velocity and temperature) to a realistic range specific to January at KPNA. This may be achieved if the meteorological statistics for KPNA have already been cached to a local database on your device. Without any local knowledge of KPNA, AV Scribe is forced to offer you meteorological ranges that capture the historical extrema of the entire planet! No one should be flying in wind speeds of 200 kts, but technically this is a "possible" ASOS measurement... somewhere on Earth. Now say you're headed east towards KLAR, and you decide to get the ATIS from KRWL, where winds are statistically far stronger than they are at KPNA. AV Scribe can use its offline cache to increase the maximum value of the "Wind Velocity" UI component... without connecting to the internet.
+
+Current status
+##############
+
+In the absence of local context (i.e., airport look-up), AV Scribe 0.7.1 uses the following default values for global weather extrema:
+
+* temperatureHigh: unit(57, "C"),
+* temperatureLow: unit(-83, "C"),
+    dewpointHigh: unit(35, "C"),
+    // I'm assuming this is the same as temp, but I haven't found a record.
+    dewpointLow: unit(-83, "C"),
+    // Agata, Russia (in Siberia) registered on December 31, 1968
+    altimeterSettingHigh: unit(32.01, "inHg"),
+    // https://www.wunderground.com/blog/weatherhistorian/world-and-us-lowest-barometric-pressure-records.html
+    // Dutch Harbor, AK, on 10/25/1977 (record excludes tropical storms)
+    altimeterSettingLow: unit(27.31, "inHg"),
+
+AV Scribe 0.7.1 uses two datasets:
+
+* `The "Runways" dataset from the FAA <https://geodata.bts.gov/datasets/usdot::runways/about>`_, which provides airport metadata such as lat/long and elevation
+* `The World Weather Records from the NCEI <https://www.ncei.noaa.gov/data/world-weather-records/series-11/doc/WWR-data-format.txt>`_, which provides monthly averages for weather phenomena such as min temp, max temp, and altimeter setting. 
