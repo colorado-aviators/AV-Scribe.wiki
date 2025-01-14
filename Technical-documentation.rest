@@ -1,7 +1,13 @@
 Offline datasets
 ================
 
-AV Scribe uses offline databases which make the web app somewhat "smarter". The idea is to make various UI components "responsive" to the user's airport code entry. The most obvious example is that the field elevation value may be automatically updated when the user enters an airport code. 
+Summary
+-------
+
+AV Scribe uses offline databases which make the web app somewhat "smarter". The idea is to make various UI components "responsive" to the user's airport code entry. The most obvious example is that the field elevation value may be automatically updated when the user enters an airport code. AV Scribe also attempts to constrain the ranges of various UI elements (such as temperature and altimeter setting) based on local context. If the airport lookup fails, then AV Scribe will fall back standard elevation (0 ft), standard temperature (15 C), standard pressure (29.92 inHg), and the entire range of meteorological values observed on Earth.
+
+Implementation
+--------------
 
 Local caching of offline databases is accomplished via `IndexedDB <https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API>`_. We have made an attempt to reduce the precision of each entry to the level of granularity used in aviation (e.g., tenths of a foot are unnecessary for field elevation). While it is perhaps desirable to maintain a hard copy of these databases to be deployed as part of AV Scribe's internal assets, we're currently pulling these data directly from their sources on the web when the app is first loaded. 
 
@@ -54,7 +60,15 @@ AV Scribe 0.7.1 uses two datasets:
 Slider ranges
 =============
 
-There's some custom code in AV Scribe that maps the sliders onto a nonlinear range. For instance, you'll notice that when moving the Altimeter Setting slider towards the middle, the output value changes less quickly than it does when moved at the extremes. Why do we do this? We want to make it **possible** to enter **any** value that falls within the range of Earth's meteorological records. The actual records are hard-coded into AV Scribe (such as the highest ever altimeter setting of 32.01, `recorded in Agata, Russia (Siberia) on December 31, 1968 <https://www.wunderground.com/blog/weatherhistorian/world-and-us-anticyclonic-high-barometric-pressure-records.html>`_). However, the vast majority of the time, users will be entering data within a much more "normal" range. We want **more** of the slider to represent **less** of the possible range.
+Summary
+-------
+
+There's some custom code in AV Scribe that maps the sliders onto a nonlinear range. For instance, you'll notice that when moving the Altimeter Setting slider towards the middle, the output value changes less quickly than it does when moved at the extremes. Why do we do this? We want to make it **possible** to enter **any** value that falls within the range of Earth's meteorological records. 
+
+Implementation
+--------------
+
+The actual records are hard-coded into AV Scribe (such as the highest ever altimeter setting of 32.01, `recorded in Agata, Russia (Siberia) on December 31, 1968 <https://www.wunderground.com/blog/weatherhistorian/world-and-us-anticyclonic-high-barometric-pressure-records.html>`_). However, the vast majority of the time, users will be entering data within a much more "normal" range. We want **more** of the slider to represent **less** of the possible range.
 
 This is accomplished under the hood using a modified tangent function with the following characteristics:
 
