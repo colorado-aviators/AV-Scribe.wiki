@@ -1,5 +1,5 @@
 Offline datasets
-################
+================
 
 AV Scribe uses offline databases which make the web app somewhat "smarter". The idea is to make various UI components "responsive" to the user's airport code entry. The most obvious example is that the field elevation value may be automatically updated when the user enters an airport code. 
 
@@ -8,27 +8,59 @@ Local caching of offline databases is accomplished via `IndexedDB <https://devel
 This is an active project within the development of AV Scribe and is expected to experience substantial change as more relevant datasets are identified and incorporated. 
 
 Example use case
-################
+----------------
 
 Imagine you're flying over KPNA airport in Pinedale, WY, and you have no access to the internet. It's January, and the while the winds are never strong in Pinedale, it can be quite cold. AV Scribe is most helpful to you if it constrains the UI components (e.g., wind velocity and temperature) to a realistic range specific to January at KPNA. This may be achieved if the meteorological statistics for KPNA have already been cached to a local database on your device. Without any local knowledge of KPNA, AV Scribe is forced to offer you meteorological ranges that capture the historical extrema of the entire planet! No one should be flying in wind speeds of 200 kts, but technically this is a "possible" ASOS measurement... somewhere on Earth. Now say you're headed east towards KLAR, and you decide to get the ATIS from KRWL, where winds are statistically far stronger than they are at KPNA. AV Scribe can use its offline cache to increase the maximum value of the "Wind Velocity" UI component... without connecting to the internet.
 
 Current status
-##############
+--------------
 
-In the absence of local context (i.e., airport look-up), AV Scribe 0.7.1 uses the following default values for global weather extrema:
+In the absence of local context (i.e., airport look-up), AV Scribe 0.7.1 uses the following default values for global weather extrema to set the bounds of weather input fields:
 
-* temperatureHigh: unit(57, "C"),
-* temperatureLow: unit(-83, "C"),
-    dewpointHigh: unit(35, "C"),
-    // I'm assuming this is the same as temp, but I haven't found a record.
-    dewpointLow: unit(-83, "C"),
-    // Agata, Russia (in Siberia) registered on December 31, 1968
-    altimeterSettingHigh: unit(32.01, "inHg"),
-    // https://www.wunderground.com/blog/weatherhistorian/world-and-us-lowest-barometric-pressure-records.html
-    // Dutch Harbor, AK, on 10/25/1977 (record excludes tropical storms)
-    altimeterSettingLow: unit(27.31, "inHg"),
+.. list-table:: Global weather extrema
+   :widths: 20 20 60
+   :header-rows: 1
+
+   * - Extreme
+     - Value
+     - Notes
+   * - temperatureHigh
+     - 57 C
+     -
+   * - temperatureLow
+     - -83 C
+     -
+   * - dewpointHigh
+     - 35 C
+     -
+   * - dewpointLow
+     - -83 C
+     - I'm assuming this is the same as temp, but I haven't found a record.
+   * - altimeterSettingHigh
+     - 32.01 inHg
+     - Agata, Russia (in Siberia) registered on December 31, 1968
+   * - altimeterSettingLow
+     - 27.31 inHg
+     - Dutch Harbor, AK, on 10/25/1977 (record excludes tropical storms) `(Source) <https://www.wunderground.com/blog/weatherhistorian/world-and-us-lowest-barometric-pressure-records.html>`_
+   * - windVelocityHigh
+     - 200.733 kt
+     - Mount Washington (New Hampshire) Observatory on 12 April 1934 `(Source) <https://en.wikipedia.org/wiki/Wind_speed#Non-tornadic>`_
 
 AV Scribe 0.7.1 uses two datasets:
 
 * `The "Runways" dataset from the FAA <https://geodata.bts.gov/datasets/usdot::runways/about>`_, which provides airport metadata such as lat/long and elevation
 * `The World Weather Records from the NCEI <https://www.ncei.noaa.gov/data/world-weather-records/series-11/doc/WWR-data-format.txt>`_, which provides monthly averages for weather phenomena such as min temp, max temp, and altimeter setting. 
+
+Slider ranges
+=============
+
+There's some custom code in AV Scribe that maps the sliders onto a nonlinear range. For instance, you'll notice that when moving the Altimeter Setting slider towards the middle, the output value changes less quickly than it does when moved at the extremes. Why do we do this? We want to make it **possible** to enter **any** value that falls within the range of Earth's meteorological records. The actual records are hard-coded into AV Scribe (such as the highest ever altimeter setting of 32.01, `recorded in Agata, Russia (Siberia) on December 31, 1968 <https://www.wunderground.com/blog/weatherhistorian/world-and-us-anticyclonic-high-barometric-pressure-records.html>`_). However, the vast majority of the time, users will be entering data within a much more "normal" range. We want **more** of the slider to represent **less** of the possible range.
+
+This is accomplished under the hood using a modified tangent function with the following characteristics:
+
+* Translated and scaled along y dimension to convert slider input range to possible data range.
+* Translated along x dimension to optimize for tuning about the most common slider position.
+* "gradient" value is used to control the steepness of the slider's compression on each extreme.
+* Gradient MUST be a float value in the unit interval (0 to 1).
+* As gradient approaches 0, weighting function goes linear.
+* As gradient approaches 1, weighting function has very steep compression on each extreme.
