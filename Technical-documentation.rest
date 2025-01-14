@@ -63,7 +63,7 @@ Slider ranges
 Summary
 -------
 
-There's some custom code in AV Scribe that maps the sliders onto a nonlinear range. For instance, you'll notice that when moving the Altimeter Setting slider towards the middle, the output value changes less quickly than it does when moved at the extremes. Why do we do this? We want to make it **possible** to enter **any** value that falls within the range of Earth's meteorological records. 
+There's some custom code in AV Scribe that maps the sliders onto a nonlinear range. For instance, you'll notice that when moving the Altimeter Setting slider towards the middle, the output value changes less quickly than it does when moved at the extremes. Why do we do this? We want to make it **possible** to enter **any** value that falls within the range of historical meteorological records. 
 
 Implementation
 --------------
@@ -72,9 +72,13 @@ The actual records are hard-coded into AV Scribe (such as the highest ever altim
 
 This is accomplished under the hood using a modified tangent function with the following characteristics:
 
-* Translated and scaled along y dimension to convert slider input range to possible data range.
-* Translated along x dimension to optimize for tuning about the most common slider position.
+* Translated and scaled along y dimension to convert slider input range to possible data range (low to high).
+* Translated along x dimension to optimize for tuning about the most common slider position (optimum).
 * "gradient" value is used to control the steepness of the slider's compression on each extreme.
 * Gradient MUST be a float value in the unit interval (0 to 1).
 * As gradient approaches 0, weighting function goes linear.
 * As gradient approaches 1, weighting function has very steep compression on each extreme.
+
+An example of the mapping is shown below. Note that each curve is most linear about its optimum, and that the slider position is more granular about the optimum. 
+
+.. image:: https://github.com/user-attachments/assets/53ba5151-8c2f-44c1-bee5-cd80695b96be
