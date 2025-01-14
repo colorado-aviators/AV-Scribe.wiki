@@ -1,7 +1,7 @@
 This page is intended to help explain the UI behavior seen in AV Scribe.
 
-Local caching
--------------
+Disclaimer
+----------
 
 AV Scribe remembers your answer to the Disclaimer for 30 days and caches a minimal version of itself into your device the very first time you load it. This means that you will never have to worry about flying out of cell service and being unable to reload the web app.
 
@@ -31,16 +31,7 @@ Although it's often useful to have default values in place when AV Scribe is loa
 Slider ranges
 -------------
 
-There's some custom code in AV Scribe that maps the sliders onto a nonlinear range. For instance, you'll notice that when moving the Altimeter Setting slider towards the middle, the output value changes less quickly than it does when moved at the extremes. Why do we do this? We want to make it **possible** to enter **any** value that falls within the range of Earth's meteorological records. The actual records are hard-coded into AV Scribe (such as the highest ever altimeter setting of 32.01, `recorded in Agata, Russia (Siberia) on December 31, 1968 <https://www.wunderground.com/blog/weatherhistorian/world-and-us-anticyclonic-high-barometric-pressure-records.html>`_). However, the vast majority of the time, users will be entering data within a much more "normal" range. We want **more** of the slider to represent **less** of the possible range.
-
-This is accomplished under the hood using a modified tangent function with the following characteristics:
-
-* Translated and scaled along y dimension to convert slider input range to possible data range.
-* Translated along x dimension to optimize for tuning about the most common slider position.
-* "gradient" value is used to control the steepness of the slider's compression on each extreme.
-* Gradient MUST be a float value in the unit interval (0 to 1).
-* As gradient approaches 0, weighting function goes linear.
-* As gradient approaches 1, weighting function has very steep compression on each extreme.
+There's some custom code in AV Scribe that maps the sliders onto a nonlinear range. For instance, you'll notice that when moving the Altimeter Setting slider towards the middle, the output value changes less quickly than it does when moved at the extremes. Why do we do this? We want to make it **possible** to enter **any** value that falls within the range of Earth's meteorological records. More details regarding the implementation of this feature are available on the `Technical Documentation page <https://github.com/colorado-aviators/AV-Scribe/wiki/Technical-documentation/_edit>`_
 
 "Caution" coloring
 ------------------
@@ -71,6 +62,6 @@ As of v0.6.0, the following inputs will trigger caution coloring:
    * - Visibility
      - 5
      - 3
-   * - Temperature - Dewpoint
-     - 5
-     - 0
+   * - Dewpoint
+     - Temperature - 5
+     - Temperature
