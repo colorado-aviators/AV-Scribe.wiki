@@ -1,22 +1,27 @@
 This page is intended to help explain the UI behavior seen in AV Scribe.
 
-Disclaimer
-----------
+Summary
+=======
+
+AV Scribe is a slightly "smart", semi-automated transcription tool for capturing ASOS/ATIS over the radio. The goal is to present user-friendly UI targets for each element of the information in the conventional order of their announcement. In addition, you'll note that AV Scribe makes use of a minimal amount of logic to highlight salient or concerning values. All of this is done without a connection to the internet!
+
+Offline functionality
+=====================
 
 AV Scribe remembers your answer to the Disclaimer for 30 days and caches a minimal version of itself into your device the very first time you load it. This means that you will never have to worry about flying out of cell service and being unable to reload the web app.
 
 Download button
----------------
+===============
 
 Use the "Download Transcript" button to keep your information safe! It'll send a nice concise transcript to your Downloads folder for future reference. AV Scribe makes it obvious when and where each file was captured. This can be particularly freeing if you're used to fumbling through 4 different expired ATIS scribbles on your cross-country flight. 
 
 Disabled elements
------------------
+=================
 
 Some elements share mutually exclusive values. For example, the "Wind direction" element doesn't make much sense if the "Wind condition" is "VARIABLE". You'll find that some inputs therefore become unresponsive based on the values of others. 
 
 "Untouched" colors
-------------------
+==================
 
 Although it's often useful to have default values in place when AV Scribe is loaded, we would not want a scenario in which the user neglects to make an entry because they thought they had already visited a given UI element. For example, if the wind direction starts at 360 and the user never touches the slider, it may appear that the wind is in fact coming from 360. For this reason, you'll notice that text fields and sliders have "muted" coloring in both Dark and Light mode. The first time you interact with them, they will "come alive" indicating user input and will not regress to a muted coloring. 
 
@@ -28,15 +33,24 @@ Although it's often useful to have default values in place when AV Scribe is loa
 
 .. image:: https://github.com/user-attachments/assets/ae68fb40-46b8-4cb5-b23b-ec3779fd8dd6
 
-Slider ranges
--------------
+Slider nonlinearity
+===================
 
-There's some custom code in AV Scribe that maps the sliders onto a nonlinear range. For instance, you'll notice that when moving the Altimeter Setting slider towards the middle, the output value changes less quickly than it does when moved at the extremes. Why do we do this? We want to make it **possible** to enter **any** value that falls within the range of Earth's meteorological records. More details regarding the implementation of this feature are available on the `Technical Documentation page <https://github.com/colorado-aviators/AV-Scribe/wiki/Technical-documentation#slider-ranges>`_
+There's some custom code in AV Scribe that maps the sliders onto a nonlinear range. For instance, you'll notice that when moving the Altimeter Setting slider towards the middle, the output value changes less quickly than it does when moved at the extremes. Why do we do this? We want to make it **possible** to enter **any** value that falls within historical meteorological records. 
+
+More details regarding the implementation of this feature are available on the `Technical Documentation page <https://github.com/colorado-aviators/AV-Scribe/wiki/Technical-documentation#slider-ranges>`_.
+
+Local airport context
+=====================
+
+AV Scribe uses offline databases which make the web app somewhat "smarter". The idea is to make various UI components "responsive" to the user's airport code entry so that relevant values are easier to find quickly. The most obvious example is that the field elevation value may be automatically updated when the user enters an airport code. AV Scribe also attempts to constrain the ranges of various UI elements (such as temperature and altimeter setting) based on local context. If the airport lookup fails, then AV Scribe will fall back standard elevation (0 ft), standard temperature (15 C), standard pressure (29.92 inHg), and the entire range of meteorological values observed on Earth.
+
+More details regarding the implementation of this feature are available on the `Technical Documentation page <https://github.com/colorado-aviators/AV-Scribe/wiki/Technical-documentation#offline-datasets>`_.
 
 "Caution" coloring
-------------------
+==================
 
-One feature of AV Scribe that we're exploring is a color-based alarm that highlights possibly hazardous conditions. The coloring ranges continuously from full blue (safe) to full red (potentially hazardous), with a window of tolerance mapped to intermediate hues. 
+One feature of AV Scribe that we're exploring is a color-based alarm that highlights possibly hazardous conditions. The coloring ranges continuously from full blue (probably safe) to full red (potentially hazardous), with a window of tolerance mapped to intermediate hues. 
 
 .. image:: https://github.com/user-attachments/assets/8daa057e-2417-44d6-b9c9-e3dc6a2d8eef
 
