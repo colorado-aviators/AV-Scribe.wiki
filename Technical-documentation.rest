@@ -79,6 +79,6 @@ This is accomplished under the hood using a modified tangent function with the f
 * As gradient approaches 0, weighting function goes linear.
 * As gradient approaches 1, weighting function has very steep compression on each extreme.
 
-An example of the mapping is shown below. Note that each curve is most linear about its optimum, and that the slider position is more granular about the optimum. 
+An example of the mapping is shown below. Note that each curve is most linear about its optimum, and that the slider position is most granular about the optimum. The green line reflects the default condition for temperature that AV Scribe uses in the absence of local context. This function's effect may be observed by omitting or clearing the airport entry in the web app. 
 
 .. image:: https://github.com/user-attachments/assets/0ee84d13-e234-49e9-af91-525b98c52a76
