@@ -31,7 +31,7 @@ Although it's often useful to have default values in place when AV Scribe is loa
 Slider ranges
 -------------
 
-There's some custom code in AV Scribe that maps the sliders onto a nonlinear range. For instance, you'll notice that when moving the Altimeter Setting slider towards the middle, the output value changes less quickly than it does when moved at the extremes. Why do we do this? We want to make it **possible** to enter **any** value that falls within the range of Earth's meteorological records. More details regarding the implementation of this feature are available on the `Technical Documentation page <https://github.com/colorado-aviators/AV-Scribe/wiki/Technical-documentation/_edit>`_
+There's some custom code in AV Scribe that maps the sliders onto a nonlinear range. For instance, you'll notice that when moving the Altimeter Setting slider towards the middle, the output value changes less quickly than it does when moved at the extremes. Why do we do this? We want to make it **possible** to enter **any** value that falls within the range of Earth's meteorological records. More details regarding the implementation of this feature are available on the `Technical Documentation page <https://github.com/colorado-aviators/AV-Scribe/wiki/Technical-documentation#slider-ranges>`_
 
 "Caution" coloring
 ------------------
