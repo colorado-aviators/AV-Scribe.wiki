@@ -18,10 +18,10 @@ Example use case
 
 Imagine you're flying over KPNA airport in Pinedale, WY, and you have no access to the internet. It's January, and the while the winds are never strong in Pinedale, it can be quite cold. AV Scribe is most helpful to you if it constrains the UI components (e.g., wind velocity and temperature) to a realistic range specific to January at KPNA. This may be achieved if the meteorological statistics for KPNA have already been cached to a local database on your device. Without any local knowledge of KPNA, AV Scribe is forced to offer you meteorological ranges that capture the historical extrema of the entire planet! No one should be flying in wind speeds of 200 kts, but technically this is a "possible" ASOS measurement... somewhere on Earth. Now say you're headed east towards KLAR, and you decide to get the ATIS from KRWL, where winds are statistically far stronger than they are at KPNA. AV Scribe can use its offline cache to increase the maximum value of the "Wind Velocity" UI component... without connecting to the internet.
 
-Current status
---------------
+Default behavior
+----------------
 
-In the absence of local context (i.e., airport look-up), AV Scribe 0.7.1 uses the following default values for global weather extrema to set the bounds of weather input fields:
+In the absence of local context (i.e., airport look-up), AV Scribe uses the following default values for global weather extrema to set the bounds of weather input fields:
 
 .. list-table:: Global weather extrema
    :widths: 20 20 60
@@ -52,10 +52,17 @@ In the absence of local context (i.e., airport look-up), AV Scribe 0.7.1 uses th
      - 200.733 kt
      - Mount Washington (New Hampshire) Observatory on 12 April 1934 `(Source) <https://en.wikipedia.org/wiki/Wind_speed#Non-tornadic>`_
 
-AV Scribe 0.7.1 uses two datasets:
+Current status
+--------------
+
+AV Scribe uses two datasets:
 
 * `The "Runways" dataset from the FAA <https://geodata.bts.gov/datasets/usdot::runways/about>`_, which provides airport metadata such as lat/long and elevation
-* `The World Weather Records from the NCEI <https://www.ncei.noaa.gov/data/world-weather-records/series-11/doc/WWR-data-format.txt>`_, which provides monthly averages for weather phenomena such as min temp, max temp, and altimeter setting. 
+* `The World Weather Records (WWR) from the NCEI <https://www.ncei.noaa.gov/data/world-weather-records/series-11/doc/WWR-data-format.txt>`_, which provides monthly averages for weather phenomena such as min temp, max temp, and altimeter setting. 
+
+The WWR dataset does not map directly onto airport IDs, so the "Great Circle" computation (i.e., distance across a sphere) is used to match an airport to the closest weather record available. This certainly makes some assumptions. 
+
+The WWR dataset does not provide absolute monthly extrema, which would be ideal for manipulating our slider ranges (see below). Instead, some generous buffers are added to the provided values. For example, because the altimeter setting record is provided as a monthly average, we implement a slider with its optimum at this value and its high/low extrema at 1.0 inHg above and below this value, respectively. Similarly, the temperature high/low extrema are mapped to 25 C above and below the monthly average daily maximum and minimum, respectively.
 
 Slider ranges
 =============
