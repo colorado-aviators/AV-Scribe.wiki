@@ -81,4 +81,4 @@ This is accomplished under the hood using a modified tangent function with the f
 
 An example of the mapping is shown below. Note that each curve is most linear about its optimum, and that the slider position is more granular about the optimum. 
 
-.. image:: https://github.com/user-attachments/assets/53ba5151-8c2f-44c1-bee5-cd80695b96be
+.. image:: https://github.com/user-attachments/assets/0ee84d13-e234-49e9-af91-525b98c52a76
